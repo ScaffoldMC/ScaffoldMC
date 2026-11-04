@@ -20,6 +20,7 @@ use crate::db::repositories::refresh_token::SqlxRefreshTokenRepository;
 use crate::db::repositories::user::SqlxUserRepository;
 use crate::services::auth::AuthService;
 use crate::services::java::JavaService;
+use crate::services::scheduler::SchedulerService;
 use crate::services::user::UserService;
 
 #[derive(Clone)]
@@ -29,6 +30,7 @@ struct AppState {
 	pub binary_service: Arc<BinaryService>,
 	pub user_service: Arc<UserService>,
 	pub java_service: Arc<JavaService>,
+	pub scheduler_service: Arc<SchedulerService>,
 	pub reqwest_client: reqwest::Client,
 }
 
@@ -85,6 +87,7 @@ impl AppState {
 			java_service.clone(),
 		));
 		let auth_service = Arc::new(AuthService::new(user_repo, refresh_token_repo, secrets));
+		let scheduler_service = Arc::new(SchedulerService::new());
 
 		AppState {
 			server_service,
@@ -92,6 +95,7 @@ impl AppState {
 			binary_service,
 			user_service,
 			java_service,
+			scheduler_service,
 			reqwest_client,
 		}
 	}
