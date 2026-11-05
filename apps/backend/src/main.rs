@@ -36,6 +36,8 @@ struct AppState {
 
 impl AppState {
 	pub async fn new() -> Self {
+		tracing::debug!("Debug logs enabled");
+
 		let base_dir = env::current_dir()
 			.expect("Current dir should be accessible")
 			.join(config::DATA_FOLDER);
@@ -105,7 +107,7 @@ impl AppState {
 async fn main() {
 	let tracing_subscriber = tracing_subscriber::fmt()
 		.compact()
-		.with_max_level(tracing::Level::INFO)
+		.with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
 		.with_target(false)
 		.finish();
 
