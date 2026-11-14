@@ -88,8 +88,13 @@ impl AppState {
 			binary_service.clone(),
 			java_service.clone(),
 		));
-		let auth_service = Arc::new(AuthService::new(user_repo, refresh_token_repo, secrets));
 		let scheduler_service = Arc::new(SchedulerService::new());
+		let auth_service = Arc::new(AuthService::new(
+			scheduler_service.clone(),
+			user_repo,
+			refresh_token_repo,
+			secrets,
+		));
 
 		AppState {
 			server_service,

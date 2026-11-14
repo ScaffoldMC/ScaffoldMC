@@ -16,8 +16,8 @@ use thiserror::Error;
 use tokio::sync::Notify;
 use tracing::{instrument, Instrument};
 
-type BoxFuture<T> = Pin<Box<dyn Future<Output = T> + Send>>;
-type TaskAction = Arc<dyn Fn() -> BoxFuture<()> + Send + Sync>;
+pub type BoxFuture<T> = Pin<Box<dyn Future<Output = T> + Send>>;
+pub type TaskAction = Arc<dyn Fn() -> BoxFuture<()> + Send + Sync>;
 
 struct Task {
 	pub next_run: DateTime<Utc>,
