@@ -7,7 +7,10 @@ use crate::{
 		repositories::{refresh_token::RefreshTokenRepository, user::UserRepository},
 	},
 	models::secrets::Secrets,
-	services::Service,
+	services::{
+		scheduler::{SchedulerService, TaskAction},
+		Service,
+	},
 };
 use base64::{engine::general_purpose, Engine};
 use jsonwebtoken::{Algorithm, Validation};
@@ -39,6 +42,7 @@ pub struct AuthTokenClaims {
 }
 
 pub struct AuthService {
+	scheduler_service: Arc<SchedulerService>,
 	user_repo: Arc<dyn UserRepository>,
 	token_repo: Arc<dyn RefreshTokenRepository>,
 	secrets: Secrets,
@@ -48,11 +52,30 @@ impl Service for AuthService {}
 
 impl AuthService {
 	pub fn new(
+		scheduler_service: Arc<SchedulerService>,
 		user_repo: Arc<dyn UserRepository>,
 		token_repo: Arc<dyn RefreshTokenRepository>,
 		secrets: Secrets,
 	) -> Self {
+		let session_purge_action: TaskAction = Arc::new({
+			let token_repo = token_repo.clone();
+			move || {
+				let token_repo = token_repo.clone();
+
+				Box::pin(async move {
+					if let Err(err) = token_repo.purge_refresh_tokens().await {
+						tracing::error!("Failed to purge refresh tokens: {}", err);
+					}
+				})
+			}
+		});
+
+		scheduler_service
+			.create_task("0 * * * *", session_purge_action)
+			.expect("Failed to create scheduler task");
+
 		Self {
+			scheduler_service,
 			user_repo,
 			token_repo,
 			secrets,

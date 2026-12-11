@@ -1,6 +1,7 @@
 pub mod auth;
 pub mod binary;
 pub mod java;
+pub mod scheduler;
 pub mod server;
 pub mod user;
 

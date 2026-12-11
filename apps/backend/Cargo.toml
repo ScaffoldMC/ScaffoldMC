@@ -11,6 +11,8 @@ async-trait = "0.1.83"
 axum = { version = "0.8.3", features = ["macros"] }
 axum-server = { version = "0.7.2", features = ["tls-rustls"] }
 base64 = "0.22.1"
+chrono = "0.4.45"
+cron = "0.17.0"
 digest = { version = "0.10.7", features = ["std"] }
 futures-util = "0.3.31"
 hex = { version = "0.4.3", features = ["serde"] }
@@ -47,7 +49,7 @@ tower-cookies = "0.11.0"
 tower-http = { version = "0.6.6", features = ["cors", "normalize-path"] }
 tower-service = "0.3.3"
 tracing = "0.1.44"
-tracing-subscriber = "0.3.22"
+tracing-subscriber = { version = "0.3.22", features = ["env-filter"] }
 ts-rs = { version = "11.0.0", features = ["uuid-impl"] }
 uuid = { version = "1.16.0", features = ["serde", "v4"] }
 
