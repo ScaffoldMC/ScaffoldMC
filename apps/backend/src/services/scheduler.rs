@@ -61,7 +61,7 @@ pub struct SchedulerService {
 }
 
 impl SchedulerService {
-	/// Creates the SchedulerService
+	/// Creates the `SchedulerService`
 	#[instrument(name = "SchedulerService.Startup", skip_all)]
 	pub fn new() -> SchedulerService {
 		let heap = Arc::new(Mutex::new(BinaryHeap::new()));
@@ -144,8 +144,8 @@ impl SchedulerService {
 	/// Create a new task
 	#[instrument(name = "SchedulerService.Create", skip_all)]
 	pub fn create_task(&self, cron_string: &str, action: TaskAction) -> Result<(), SchedulerError> {
-		let cron_schedule = Schedule::from_str(cron_string)
-			.map_err(|err| SchedulerError::InvalidCronString(err))?;
+		let cron_schedule =
+			Schedule::from_str(cron_string).map_err(SchedulerError::InvalidCronString)?;
 
 		let next_run = cron_schedule.upcoming(Utc).take(1).next();
 
