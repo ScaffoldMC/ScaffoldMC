@@ -71,7 +71,7 @@ impl AuthService {
 		});
 
 		scheduler_service
-			.create_task("0 * * * *", session_purge_action)
+			.create_task("0 * * * * * *", session_purge_action)
 			.expect("Failed to create scheduler task");
 
 		Self {
